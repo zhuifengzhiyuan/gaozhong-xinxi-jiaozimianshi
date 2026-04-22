@@ -1,0 +1,7 @@
+node_modules/
+.workbuddy/
+dist/
+doc_content.json
+extract_doc.py
+generate_docx.js
+package-lock.json

@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高中信息技术教资面试·备考学习站</title>
+<style>
+:root {
+  --primary: #4F46E5; --primary-light: #818CF8; --primary-dark: #3730A3;
+  --accent: #F59E0B; --accent-light: #FCD34D;
+  --success: #10B981; --danger: #EF4444; --info: #3B82F6;
+  --bg: #F8FAFC; --card: #FFFFFF; --text: #1E293B; --text2: #64748B; --border: #E2E8F0;
+  --shadow: 0 4px 24px rgba(0,0,0,.08); --radius: 16px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; background: var(--bg); color: var(--text); line-height:1.6; }
+
+/* Header */
+.header { background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--primary-light)); color:#fff; padding:20px 24px; position:sticky; top:0; z-index:100; box-shadow:0 4px 20px rgba(79,70,229,.3); }
+.header-inner { max-width:1200px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.logo { display:flex; align-items:center; gap:12px; }
+.logo-icon { width:42px; height:42px; background:rgba(255,255,255,.2); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px; }
+.logo h1 { font-size:20px; font-weight:700; }
+.logo p { font-size:12px; opacity:.85; }
+.stats { display:flex; gap:16px; }
+.stat { text-align:center; }
+.stat-num { font-size:22px; font-weight:800; }
+.stat-label { font-size:11px; opacity:.8; }
+
+/* Nav */
+.nav { background:#fff; border-bottom:1px solid var(--border); position:sticky; top:82px; z-index:99; }
+.nav-inner { max-width:1200px; margin:0 auto; display:flex; gap:4px; padding:8px 24px; overflow-x:auto; }
+.nav-btn { padding:10px 20px; border:none; background:transparent; font-size:14px; font-weight:600; color:var(--text2); cursor:pointer; border-radius:10px; transition:all .2s; white-space:nowrap; }
+.nav-btn:hover { background:#F1F5F9; color:var(--text); }
+.nav-btn.active { background:var(--primary); color:#fff; }
+
+/* Main */
+.main { max-width:1200px; margin:0 auto; padding:24px; }
+.page { display:none; }
+.page.active { display:block; }
+
+/* Cards */
+.card { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px; margin-bottom:20px; border:1px solid var(--border); transition:transform .2s; }
+.card:hover { transform:translateY(-2px); }
+.card-title { font-size:18px; font-weight:700; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+.card-title .icon { width:32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:16px; }
+
+/* Grid */
+.grid-2 { display:grid; grid-template-columns:repeat(auto-fill,minmax(360px,1fr)); gap:20px; }
+.grid-3 { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; }
+
+/* Badges */
+.badge { display:inline-block; padding:3px 10px; border-radius:20px; font-size:12px; font-weight:600; }
+.badge-blue { background:#EEF2FF; color:var(--primary); }
+.badge-green { background:#ECFDF5; color:var(--success); }
+.badge-orange { background:#FFFBEB; color:#D97706; }
+.badge-red { background:#FEF2F2; color:var(--danger); }
+
+/* Flow */
+.flow-steps { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:16px 0; }
+.flow-step { background:linear-gradient(135deg,#EEF2FF,#E0E7FF); padding:10px 16px; border-radius:10px; font-size:13px; font-weight:600; color:var(--primary-dark); position:relative; }
+.flow-arrow { color:var(--primary-light); font-size:18px; font-weight:700; }
+
+/* Table */
+.info-table { width:100%; border-collapse:collapse; margin:12px 0; }
+.info-table th { background:var(--primary); color:#fff; padding:10px 14px; text-align:left; font-size:13px; }
+.info-table td { padding:10px 14px; border-bottom:1px solid var(--border); font-size:13px; }
+.info-table tr:nth-child(even) td { background:#F8FAFC; }
+
+/* Quiz Mode */
+.quiz-container { max-width:800px; margin:0 auto; }
+.quiz-header { text-align:center; margin-bottom:24px; }
+.quiz-progress { display:flex; align-items:center; gap:12px; margin-bottom:20px; }
+.quiz-bar { flex:1; height:8px; background:#E2E8F0; border-radius:4px; overflow:hidden; }
+.quiz-bar-fill { height:100%; background:linear-gradient(90deg,var(--primary),var(--primary-light)); border-radius:4px; transition:width .3s; }
+.quiz-card { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:32px; border:1px solid var(--border); }
+.quiz-q { font-size:17px; font-weight:600; margin-bottom:20px; line-height:1.7; }
+.quiz-q .q-type { display:inline-block; background:var(--primary); color:#fff; padding:2px 10px; border-radius:6px; font-size:12px; margin-right:8px; vertical-align:middle; }
+.quiz-options { display:flex; flex-direction:column; gap:10px; margin-bottom:20px; }
+.quiz-opt { padding:14px 18px; border:2px solid var(--border); border-radius:12px; cursor:pointer; font-size:14px; transition:all .2s; display:flex; align-items:flex-start; gap:10px; }
+.quiz-opt:hover { border-color:var(--primary-light); background:#F5F3FF; }
+.quiz-opt.selected { border-color:var(--primary); background:#EEF2FF; }
+.quiz-opt.correct { border-color:var(--success); background:#ECFDF5; }
+.quiz-opt.wrong { border-color:var(--danger); background:#FEF2F2; }
+.quiz-opt .opt-letter { width:28px; height:28px; border-radius:50%; background:#F1F5F9; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; flex-shrink:0; }
+.quiz-opt.selected .opt-letter { background:var(--primary); color:#fff; }
+.quiz-opt.correct .opt-letter { background:var(--success); color:#fff; }
+.quiz-opt.wrong .opt-letter { background:var(--danger); color:#fff; }
+.quiz-answer { background:#F0FDF4; border:1px solid #BBF7D0; border-radius:12px; padding:18px; margin-top:16px; display:none; }
+.quiz-answer.show { display:block; }
+.quiz-answer h4 { color:var(--success); font-size:14px; margin-bottom:8px; }
+.quiz-answer p { font-size:13px; line-height:1.8; color:#374151; }
+
+/* Random draw */
+.draw-container { text-align:center; padding:40px 20px; }
+.draw-card-big { background:linear-gradient(135deg,var(--primary-dark),var(--primary)); color:#fff; border-radius:24px; padding:48px 32px; max-width:600px; margin:0 auto 24px; position:relative; overflow:hidden; min-height:280px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.draw-card-big::before { content:''; position:absolute; top:-50%; right:-50%; width:200%; height:200%; background:radial-gradient(circle,rgba(255,255,255,.1) 0%,transparent 60%); }
+.draw-card-big .q-label { font-size:14px; opacity:.8; margin-bottom:12px; }
+.draw-card-big .q-text { font-size:18px; font-weight:600; line-height:1.8; position:relative; z-index:1; }
+.draw-card-big .q-category { margin-top:16px; }
+.draw-btn { display:inline-flex; align-items:center; gap:8px; padding:14px 36px; border:none; border-radius:12px; font-size:16px; font-weight:700; cursor:pointer; transition:all .2s; }
+.draw-btn-primary { background:linear-gradient(135deg,var(--primary),var(--primary-light)); color:#fff; box-shadow:0 4px 16px rgba(79,70,229,.3); }
+.draw-btn-primary:hover { transform:translateY(-2px); box-shadow:0 6px 24px rgba(79,70,229,.4); }
+.draw-btn-secondary { background:#fff; color:var(--primary); border:2px solid var(--primary); }
+.draw-btn-secondary:hover { background:#EEF2FF; }
+
+/* Answer reveal */
+.reveal-area { margin-top:20px; text-align:left; }
+.reveal-btn { display:inline-flex; align-items:center; gap:6px; padding:10px 24px; background:var(--accent); color:#fff; border:none; border-radius:10px; font-size:14px; font-weight:600; cursor:pointer; margin-bottom:16px; }
+.reveal-content { background:#fff; border-radius:12px; padding:20px; border:1px solid var(--border); display:none; line-height:1.9; font-size:14px; color:#374151; }
+.reveal-content.show { display:block; }
+
+/* Test result */
+.result-panel { text-align:center; padding:32px; }
+.result-score { font-size:64px; font-weight:800; margin:16px 0; }
+.result-score.great { color:var(--success); }
+.result-score.good { color:var(--primary); }
+.result-score.warn { color:var(--accent); }
+.result-score.fail { color:var(--danger); }
+.result-detail { margin:24px 0; }
+.result-item { display:flex; align-items:center; gap:12px; padding:12px 16px; border-radius:10px; margin-bottom:8px; text-align:left; font-size:13px; }
+.result-item.correct-item { background:#ECFDF5; }
+.result-item.wrong-item { background:#FEF2F2; }
+
+/* Responsive */
+@media(max-width:768px){
+  .header-inner { flex-direction:column; text-align:center; }
+  .grid-2,.grid-3 { grid-template-columns:1fr; }
+  .flow-steps { justify-content:center; }
+  .draw-card-big { padding:32px 20px; }
+  .quiz-card { padding:20px; }
+  .nav-inner { padding:8px 12px; }
+}
+
+/* Animations */
+@keyframes fadeIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+.fade-in { animation:fadeIn .4s ease; }
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+.pulse { animation:pulse .3s ease; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+
+/* Scrollbar */
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-thumb { background:#CBD5E1; border-radius:3px; }
+
+/* Content styles */
+.content-block { font-size:14px; line-height:1.9; }
+.content-block p { margin-bottom:12px; }
+.highlight-box { background:linear-gradient(135deg,#FEF3C7,#FDE68A); border-left:4px solid var(--accent); padding:14px 18px; border-radius:0 10px 10px 0; margin:14px 0; font-size:13px; }
+.key-point { background:#EEF2FF; border-left:4px solid var(--primary); padding:14px 18px; border-radius:0 10px 10px 0; margin:14px 0; font-size:13px; }
+.danger-box { background:#FEF2F2; border-left:4px solid var(--danger); padding:14px 18px; border-radius:0 10px 10px 0; margin:14px 0; font-size:13px; }
+
+/* Tab group */
+.tab-group { display:flex; gap:6px; margin-bottom:16px; flex-wrap:wrap; }
+.tab-item { padding:7px 16px; border:1px solid var(--border); border-radius:8px; font-size:13px; cursor:pointer; background:#fff; transition:all .2s; }
+.tab-item:hover { border-color:var(--primary-light); }
+.tab-item.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+.tab-panel { display:none; }
+.tab-panel.active { display:block; }
+
+/* Countdown badge */
+.countdown { display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,.15); padding:6px 14px; border-radius:20px; font-size:13px; font-weight:600; }
+
+/* Practice mode selector */
+.mode-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; margin:20px 0; }
+.mode-card { background:#fff; border:2px solid var(--border); border-radius:14px; padding:24px; cursor:pointer; transition:all .2s; text-align:center; }
+.mode-card:hover { border-color:var(--primary); transform:translateY(-2px); }
+.mode-card .mode-icon { font-size:36px; margin-bottom:10px; }
+.mode-card .mode-title { font-size:15px; font-weight:700; margin-bottom:4px; }
+.mode-card .mode-desc { font-size:12px; color:var(--text2); }
+
+/* Flashcard */
+.flashcard { perspective:1000px; cursor:pointer; min-height:300px; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .6s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-front,.flashcard-back { position:absolute; width:100%; min-height:300px; backface-visibility:hidden; border-radius:16px; padding:28px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.flashcard-front { background:linear-gradient(135deg,var(--primary-dark),var(--primary)); color:#fff; }
+.flashcard-back { background:#fff; color:var(--text); border:2px solid var(--border); transform:rotateY(180deg); text-align:left; align-items:flex-start; justify-content:flex-start; overflow-y:auto; }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">📚</div>
+      <div>
+        <h1>高中信息技术·教资面试备考站</h1>
+        <p>2025—2026最新版 · 面试日期 5月16日</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-num" id="stat-reviewed">0</div><div class="stat-label">已复习</div></div>
+      <div class="stat"><div class="stat-num" id="stat-tested">0</div><div class="stat-label">已测试</div></div>
+      <div class="stat"><div class="stat-num" id="stat-accuracy">0%</div><div class="stat-label">正确率</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- Nav -->
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" data-page="home">🏠 首页</button>
+    <button class="nav-btn" data-page="review">📖 知识复习</button>
+    <button class="nav-btn" data-page="random">🎰 随机抽题</button>
+    <button class="nav-btn" data-page="quiz">📝 模拟测试</button>
+    <button class="nav-btn" data-page="lecture">🎤 试讲逐字稿</button>
+    <button class="nav-btn" data-page="etiquette">👔 面试礼仪</button>
+  </div>
+</nav>
+
+<!-- Pages -->
+<main class="main">
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="card fade-in" style="background:linear-gradient(135deg,#4F46E5,#818CF8);color:#fff;border:none;">
+    <h2 style="font-size:24px;margin-bottom:8px;">🎯 距离面试还有 <span id="countdown-days">--</span> 天</h2>
+    <p style="opacity:.9;font-size:15px;">2026年5月16日 · 充分准备，一次通过！</p>
+  </div>
+
+  <h3 style="margin:20px 0 12px;font-size:16px;">选择学习模式</h3>
+  <div class="mode-cards">
+    <div class="mode-card" onclick="switchPage('review')">
+      <div class="mode-icon">📖</div>
+      <div class="mode-title">知识复习</div>
+      <div class="mode-desc">7大模块系统复习，随时查阅</div>
+    </div>
+    <div class="mode-card" onclick="switchPage('random')">
+      <div class="mode-icon">🎰</div>
+      <div class="mode-title">随机抽题</div>
+      <div class="mode-desc">模拟抽题，翻转卡片看答案</div>
+    </div>
+    <div class="mode-card" onclick="switchPage('quiz')">
+      <div class="mode-icon">📝</div>
+      <div class="mode-title">模拟测试</div>
+      <div class="mode-desc">选择题限时测试，即时出分</div>
+    </div>
+    <div class="mode-card" onclick="switchPage('lecture')">
+      <div class="mode-icon">🎤</div>
+      <div class="mode-title">试讲逐字稿</div>
+      <div class="mode-desc">完整试讲示范，对照练习</div>
+    </div>
+  </div>
+
+  <h3 style="margin:24px 0 12px;font-size:16px;">面试流程速览</h3>
+  <div class="card">
+    <div class="flow-steps">
+      <div class="flow-step">① 候考60分钟</div><span class="flow-arrow">→</span>
+      <div class="flow-step">② 系统抽题</div><span class="flow-arrow">→</span>
+      <div class="flow-step">③ 备课20分钟</div><span class="flow-arrow">→</span>
+      <div class="flow-step">④ 结构化5分钟</div><span class="flow-arrow">→</span>
+      <div class="flow-step">⑤ 试讲10分钟</div><span class="flow-arrow">→</span>
+      <div class="flow-step">⑥ 答辩5分钟</div><span class="flow-arrow">→</span>
+      <div class="flow-step">⑦ 评分离场</div>
+    </div>
+  </div>
+
+  <h3 style="margin:24px 0 12px;font-size:16px;">评分维度</h3>
+  <div class="card">
+    <table class="info-table">
+      <thead><tr><th>维度</th><th>权重</th><th>核心要求</th></tr></thead>
+      <tbody>
+        <tr><td><strong>教学设计</strong></td><td><span class="badge badge-blue">20%</span></td><td>目标明确、重难点合理、教学过程完整</td></tr>
+        <tr><td><strong>教学实施</strong></td><td><span class="badge badge-blue">20%</span></td><td>方法得当、课堂掌控、学科素养体现</td></tr>
+        <tr><td><strong>言语表达</strong></td><td><span class="badge badge-green">15%</span></td><td>语言流畅、逻辑清晰、有亲和力</td></tr>
+        <tr><td><strong>思维品质</strong></td><td><span class="badge badge-green">15%</span></td><td>思维敏捷、条理清晰、分析全面</td></tr>
+        <tr><td><strong>职业认知</strong></td><td><span class="badge badge-orange">10%</span></td><td>职业动机、教育理念、仪表仪态</td></tr>
+        <tr><td><strong>心理素质</strong></td><td><span class="badge badge-orange">10%</span></td><td>自信心、应变力、情绪稳定性</td></tr>
+        <tr><td><strong>仪表仪态</strong></td><td><span class="badge badge-orange">10%</span></td><td>着装、表情、动作自然得体</td></tr>
+      </tbody>
+    </table>
+    <div class="highlight-box">💡 合格标准：满分100分，60分合格。成绩仅显示"合格"或"不合格"。</div>
+  </div>
+</div>
+
+<!-- REVIEW -->
+<div class="page" id="page-review">
+  <h2 style="font-size:20px;margin-bottom:16px;">📖 知识复习</h2>
+  <div class="tab-group">
+    <button class="tab-item active" data-tab="r-flow">面试流程</button>
+    <button class="tab-item" data-tab="r-struct">结构化七大题型</button>
+    <button class="tab-item" data-tab="r-formula">万能答题公式</button>
+    <button class="tab-item" data-tab="r-trial">试讲真题</button>
+    <button class="tab-item" data-tab="r-defend">答辩准备</button>
+    <button class="tab-item" data-tab="r-points">试讲8大要求</button>
+    <button class="tab-item" data-tab="r-core">核心素养</button>
+  </div>
+
+  <!-- 面试流程 -->
+  <div class="tab-panel active" id="r-flow">
+    <div class="card">
+      <div class="card-title"><span class="icon" style="background:#EEF2FF;">📋</span>面试全流程详解</div>
+      <div class="content-block">
+        <div class="key-point"><strong>【① 候考】</strong>提前60分钟到达考场，签到并抽签确定考试顺序。</div>
+        <div class="key-point"><strong>【② 抽题】</strong>工作人员从面试测评系统随机抽取1道试讲题目，打印试题清单（高中信息技术属系统抽题，非教材章节随机）。</div>
+        <div class="key-point"><strong>【③ 备课（20分钟）】</strong>持试题清单进入备课室，撰写教案，准备时间20分钟。写完教案后留5分钟熟悉思路，不要写太满。</div>
+        <div class="key-point"><strong>【④ 结构化问答（5分钟）】</strong>考官从题库随机抽取2道题，考生即时作答。每题控制在2分30秒。</div>
+        <div class="key-point"><strong>【⑤ 试讲（10分钟）】</strong>按备课教案无生试讲，完整呈现教学过程。建议控制在8分钟左右最佳。</div>
+        <div class="key-point"><strong>【⑥ 答辩（5分钟）】</strong>考官围绕试讲内容、学科知识或职业认知提问。</div>
+        <div class="key-point"><strong>【⑦ 评分离场】</strong>考官依据评分标准打分，考生礼貌离场。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 结构化七大题型 -->
+  <div class="tab-panel" id="r-struct">
+    <div class="card">
+      <div class="card-title"><span class="icon" style="background:#FEF3C7;">🎯</span>① 职业认知类</div>
+      <div class="content-block">
+        <p><strong>考察重点：</strong>对教师职业的理解、个人价值观与职业规划</p>
+        <p><strong>高频真题：</strong>你为什么想成为教师？/ 你认为一名好老师最重要的品质是什么？/ 你如何理解"立德树人"？</p>
+        <div class="key-point"><strong>答题思路：</strong>个人初心 → 教师价值 → 岗位匹配 → 未来承诺。避免空洞抒情，用真实经历佐证。</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="icon" style="background:#DBEAFE;">🤝</span>② 人际沟通类</div>
+      <div class="content-block">
+        <p><strong>考察重点：</strong>与学生、家长、同事沟通的能力与技巧</p>
+        <p><strong>高频真题：</strong>家长投诉你布置作业过多，怎么办？/ 同事对你有误解，如何处理？</p>
+        <div class="key-point"><strong>答题思路：</strong>稳定情绪 → 倾听诉求 → 分析原因 → 解决方案 → 反思预防。原则：尊重、公平、关爱，不卑不亢。</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="icon" style="background:#E0E7FF;">📅</span>③ 组织管理类</div>
+      <div class="content-block">
+        <p><strong>考察重点：</strong>活动策划、统筹协调能力</p>
+        <p><strong>高频真题：</strong>如何组织一次网络安全主题班会？/ 学校安排你负责迎新晚会，你如何筹备？</p>
+        <div class="key-point"><strong>答题思路：</strong>事前计划 → 事中执行 → 事后总结。重点：时间、人员、资源分配，细节具体可操作。</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="icon" style="background:#FEE2E2;">⚡</span>④ 应急应变类</div>
+      <div class="content-block">
+        <p><strong>考察重点：</strong>突发事件的处理能力，要求"急"且"变"</p>
+        <p><strong>高频真题：</strong>两个学生在课堂打架，怎么办？/ 学生突然身体不适，你怎么处理？/ 试讲时忘词了，怎么办？</p>
+        <div class="key-point"><strong>答题思路：</strong>冷静优先 → 安抚情绪 → 快速处理 → 事后反思 → 预防机制。核心：保障安全、维持秩序、不升级矛盾。</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="icon" style="background:#F3E8FF;">🔍</span>⑤ 综合分析类</div>
+      <div class="content-block">
+        <p><strong>考察重点：</strong>对教育热点、社会现象的辩证分析能力</p>
+        <p><strong>高频真题：</strong>你怎么看"双减"政策？/ 如何看待"AI进课堂"？/ 校园欺凌事件频发，你怎么看？</p>
+        <div class="key-point"><strong>答题思路：</strong>亮明观点 → 分析利弊 → 提出对策 → 总结升华。结构：总—分—总，辩证思维，结合国家政策。</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="icon" style="background:#ECFDF5;">🎓</span>⑥ 教育教学类</div>
+      <div class="content-block">
+        <p><strong>考察重点：</strong>处理学生问题、设计教学的能力</p>
+        <p><strong>高频真题：</strong>学生抄袭作业，你怎么办？/ 如何转化班级里的后进生？/ 学生学习兴趣不高，怎么处理？</p>
+        <div class="key-point"><strong>答题思路：</strong>了解原因 → 对症下药 → 持续跟进 → 家校协同。关键：因材施教，不放弃任何一个学生。</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="icon" style="background:#FEF9C3;">📰</span>⑦ 时事政治类</div>
+      <div class="content-block">
+        <p><strong>考察重点：</strong>对国家教育政策的了解与理解</p>
+        <p><strong>高频真题：</strong>"双减"政策核心是什么？/ "教育数字化转型"你怎么看？/ 《教师法》修订意义？</p>
+        <div class="key-point"><strong>答题思路：</strong>平时多关注权威教育媒体，考场上联系实际作答，侧重理解与实践转化，而非死背文件原文。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 万能答题公式 -->
+  <div class="tab-panel" id="r-formula">
+    <div class="card">
+      <div class="card-title"><span class="icon" style="background:#FEF3C7;">🔑</span>通用答题万能公式</div>
+      <div class="highlight-box" style="font-size:16px;font-weight:700;text-align:center;">
+        总（1句表态）→ 分（3点展开，用"首先/其次/最后"）→ 总（1句升华）
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">🏆 高分技巧</div>
+      <div class="content-block">
+        <div class="key-point">📌 每点结合教育理论（立德树人、学生主体、因材施教），避免纯口语</div>
+        <div class="key-point">📌 控制每题2分30秒，5分钟2题分配合理</div>
+        <div class="key-point">📌 眼神与所有考官交流，不低头看稿</div>
+        <div class="key-point">📌 结尾升华：结合"为党育人、为国育才"，体现教育情怀</div>
+        <div class="danger-box">⚠️ 遇到不会的题：诚实不慌，说"抱歉，这方面我理解不深，但我的思考是……"，不要乱编</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 试讲真题 -->
+  <div class="tab-panel" id="r-trial">
+    <div class="card">
+      <div class="card-title"><span class="icon" style="background:#DBEAFE;">📝</span>2025年下半年·高中信息技术·面试试讲真题</div>
+      <div class="content-block">
+        <div class="grid-2">
+          <div class="card" style="margin-bottom:0;"><span class="badge badge-blue">第1题</span><br><strong>物联网的体系结构</strong></div>
+          <div class="card" style="margin-bottom:0;"><span class="badge badge-blue">第2题</span><br><strong>分组交换（虚电路/数据报交换）</strong></div>
+          <div class="card" style="margin-bottom:0;"><span class="badge badge-green">第3题</span><br><strong>应用顺序结构解决问题</strong></div>
+          <div class="card" style="margin-bottom:0;"><span class="badge badge-green">第4题</span><br><strong>图表的数据可视化</strong></div>
+          <div class="card" style="margin-bottom:0;"><span class="badge badge-orange">第5题</span><br><strong>网络拓扑结构</strong></div>
+          <div class="card" style="margin-bottom:0;"><span class="badge badge-orange">第6题</span><br><strong>传感器</strong></div>
+          <div class="card" style="margin-bottom:0;"><span class="badge badge-red">第7题</span><br><strong>自然语言处理</strong></div>
+          <div class="card" style="margin-bottom:0;"><span class="badge badge-red">第8题</span><br><strong>算法与程序设计：顺序结构</strong></div>
+          <div class="card" style="margin-bottom:0;"><span class="badge badge-blue">第9题</span><br><strong>计算机程序设计语言</strong></div>
+          <div class="card" style="margin-bottom:0;"><span class="badge badge-blue">第10题</span><br><strong>数据的应用</strong></div>
+          <div class="card" style="margin-bottom:0;"><span class="badge badge-green">第11题</span><br><strong>辩证认识大数据</strong></div>
+          <div class="card" style="margin-bottom:0;"><span class="badge badge-green">第12题</span><br><strong>数据、信息、知识、智慧</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="icon" style="background:#ECFDF5;">✨</span>精选试讲真题·含教学设计</div>
+      <div id="trial-detail"></div>
+    </div>
+  </div>
+
+  <!-- 答辩准备 -->
+  <div class="tab-panel" id="r-defend">
+    <div class="card">
+      <div class="card-title"><span class="icon" style="background:#F3E8FF;">💬</span>答辩考查方向</div>
+      <div class="content-block">
+        <div class="key-point"><strong>【试讲内容追问】</strong>如：重难点为什么这么设置？教学目标如何达成？</div>
+        <div class="key-point"><strong>【学科专业知识】</strong>如：Python递归与循环的区别？二叉树遍历的时间复杂度？</div>
+        <div class="key-point"><strong>【教学设计反思】</strong>如：如果时间不够，你怎么处理这个环节？</div>
+        <div class="key-point"><strong>【职业认知】</strong>如：你为什么选择信息技术学科？</div>
+        <div class="key-point"><strong>【应变与细节】</strong>如：板书写错了怎么办？设备出故障怎么处理？</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">📌 答辩高频问题精选</div>
+      <div id="defend-qa"></div>
+    </div>
+  </div>
+
+  <!-- 试讲8大要求 -->
+  <div class="tab-panel" id="r-points">
+    <div class="card">
+      <div class="card-title"><span class="icon" style="background:#FEF3C7;">✅</span>试讲8大核心要求</div>
+      <div class="content-block">
+        <div class="key-point"><strong>1. 时间控制</strong> — 10分钟内完成，建议控制在8分钟最佳</div>
+        <div class="key-point"><strong>2. 师生互动</strong> — 教学过程必须有互动，至少3个互动提问</div>
+        <div class="key-point"><strong>3. 板书设计</strong> — 配合教学内容适当板书，布局合理</div>
+        <div class="key-point"><strong>4. 学生主体</strong> — 创设情景，体现学生主体地位</div>
+        <div class="key-point"><strong>5. 启发提问</strong> — 问题设置有启发性，通过任务/活动呈现</div>
+        <div class="key-point"><strong>6. 预设错误</strong> — 设计学生犯错环节，体现教学机智</div>
+        <div class="key-point"><strong>7. 生活实例</strong> — 结合生活实际教学，增强代入感</div>
+        <div class="key-point"><strong>8. 模拟演示</strong> — 涉及操作只需模拟演示，无需真实操作</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">⏱️ 试讲时间分配</div>
+      <div class="highlight-box" style="text-align:center;font-size:15px;font-weight:700;">
+        导入（1.5-2分钟）→ 新授（5-6分钟）→ 巩固（1-2分钟）→ 小结作业（1分钟）
+      </div>
+    </div>
+  </div>
+
+  <!-- 核心素养 -->
+  <div class="tab-panel" id="r-core">
+    <div class="card">
+      <div class="card-title"><span class="icon" style="background:#DBEAFE;">🌟</span>信息技术学科四大核心素养</div>
+      <div class="grid-2">
+        <div class="card" style="border-left:4px solid var(--primary);">
+          <h4 style="color:var(--primary);">🔍 信息意识</h4>
+          <p style="font-size:13px;">能够自觉获取、评估和有效利用信息，对信息敏感并具有判断力。</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--success);">
+          <h4 style="color:var(--success);">🧠 计算思维</h4>
+          <p style="font-size:13px;">运用计算机科学的思想方法，通过问题分解、模式识别、抽象建模和算法设计解决问题。</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--accent);">
+          <h4 style="color:#D97706;">💡 数字化学习与创新</h4>
+          <p style="font-size:13px;">能够选用合适的数字工具和资源，有效地管理学习过程，开展探究和创新。</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--danger);">
+          <h4 style="color:var(--danger);">🛡️ 信息社会责任</h4>
+          <p style="font-size:13px;">在信息社会中，具有安全、合规、负责任地使用信息技术的意识和行为。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RANDOM DRAW -->
+<div class="page" id="page-random">
+  <h2 style="font-size:20px;margin-bottom:16px;">🎰 随机抽题复习</h2>
+  <div class="draw-container">
+    <div class="tab-group" style="justify-content:center;margin-bottom:20px;">
+      <button class="tab-item active" data-draw="struct">结构化问答</button>
+      <button class="tab-item" data-draw="trial">试讲题目</button>
+      <button class="tab-item" data-draw="defend">答辩问题</button>
+      <button class="tab-item" data-draw="all">全部题库</button>
+    </div>
+    <div class="draw-card-big" id="draw-card">
+      <div class="q-label">点击下方按钮开始抽题</div>
+      <div class="q-text" id="draw-question">准备就绪</div>
+      <div class="q-category" id="draw-category"></div>
+    </div>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <button class="draw-btn draw-btn-primary" onclick="drawQuestion()">🎲 随机抽题</button>
+      <button class="draw-btn draw-btn-secondary" onclick="revealAnswer()">👁️ 查看答案</button>
+      <button class="draw-btn draw-btn-secondary" onclick="markReviewed()">✅ 已掌握</button>
+    </div>
+    <div class="reveal-area" style="max-width:600px;margin:20px auto 0;">
+      <div class="reveal-content" id="draw-answer"></div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="page" id="page-quiz">
+  <h2 style="font-size:20px;margin-bottom:16px;">📝 模拟测试</h2>
+  <div id="quiz-setup" class="quiz-container">
+    <div class="card" style="text-align:center;padding:40px;">
+      <h3 style="margin-bottom:20px;">选择测试范围</h3>
+      <div class="tab-group" style="justify-content:center;margin-bottom:24px;">
+        <button class="tab-item active" data-quiz="all">全部题库</button>
+        <button class="tab-item" data-quiz="struct">结构化</button>
+        <button class="tab-item" data-quiz="trial">试讲知识</button>
+        <button class="tab-item" data-quiz="defend">答辩</button>
+      </div>
+      <div style="margin-bottom:20px;">
+        <label style="font-size:14px;margin-right:8px;">题目数量：</label>
+        <select id="quiz-count" style="padding:8px 16px;border:1px solid var(--border);border-radius:8px;font-size:14px;">
+          <option value="5">5题</option>
+          <option value="10" selected>10题</option>
+          <option value="15">15题</option>
+          <option value="20">20题</option>
+        </select>
+      </div>
+      <button class="draw-btn draw-btn-primary" onclick="startQuiz()">🚀 开始测试</button>
+    </div>
+  </div>
+  <div id="quiz-area" class="quiz-container" style="display:none;"></div>
+  <div id="quiz-result" class="quiz-container" style="display:none;"></div>
+</div>
+
+<!-- LECTURE -->
+<div class="page" id="page-lecture">
+  <h2 style="font-size:20px;margin-bottom:16px;">🎤 试讲逐字稿示范</h2>
+  <div class="card">
+    <div class="card-title"><span class="icon" style="background:#EEF2FF;">📋</span>《数据的价值》完整试讲逐字稿</div>
+    <div class="content-block" id="lecture-content"></div>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="icon" style="background:#ECFDF5;">📝</span>精选试讲教学设计</div>
+    <div id="lecture-designs"></div>
+  </div>
+</div>
+
+<!-- ETIQUETTE -->
+<div class="page" id="page-etiquette">
+  <h2 style="font-size:20px;margin-bottom:16px;">👔 面试礼仪与高分细节</h2>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title"><span class="icon" style="background:#EEF2FF;">🚪</span>进场礼仪</div>
+      <div class="content-block">
+        <div class="key-point"><strong>【敲门】</strong>轻敲2下，听到"请进"再进入</div>
+        <div class="key-point"><strong>【站姿】</strong>挺胸收腹，双手自然下垂，不歪不晃</div>
+        <div class="key-point"><strong>【问好】</strong>微笑眼神交流，说"各位考官，大家好！我是XX号考生"</div>
+        <div class="key-point"><strong>【落座】</strong>轻坐椅子前1/3，腰背挺直，不瘫坐、不跐腿</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="icon" style="background:#FEF3C7;">🗣️</span>表达状态</div>
+      <div class="content-block">
+        <div class="key-point"><strong>【语速】</strong>中等偏慢，吐字清晰，重点处稍停顿强调</div>
+        <div class="key-point"><strong>【声音】</strong>洪亮自信、有亲和力，忌小声/生硬</div>
+        <div class="key-point"><strong>【眼神】</strong>与所有考官交流，不低头、不看天花板</div>
+        <div class="key-point"><strong>【表情】</strong>微笑自然、真诚，可带轻微手势辅助</div>
+        <div class="key-point"><strong>【服装】</strong>建议深色西装或商务便装，女生可化淡妆</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="icon" style="background:#FEE2E2;">⏱️</span>时间把控</div>
+      <div class="content-block">
+        <div class="danger-box"><strong>结构化5分钟2题：</strong>每题控制在2分30秒，超时直接打断扣分</div>
+        <div class="danger-box"><strong>试讲10分钟：</strong>需完整呈现导入—新授—练习—小结—作业</div>
+        <div class="danger-box"><strong>备课20分钟：</strong>写完教案后留5分钟熟悉思路</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="icon" style="background:#ECFDF5;">🆘</span>常见失误应对</div>
+      <div class="content-block">
+        <div class="key-point"><strong>【没听清题目】</strong>礼貌请求："不好意思考官，能否重复一下？"</div>
+        <div class="key-point"><strong>【答错了想纠正】</strong>用教学机智化解："有没有同学发现刚才老师讲错了一点？"</div>
+        <div class="key-point"><strong>【试讲忘词】</strong>用问题过渡："同学们，现在请大家思考一下……"</div>
+        <div class="key-point"><strong>【超时不结束】</strong>严格在规定时间内结束，体现时间观念</div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="text-align:center;">
+    <div class="card-title" style="justify-content:center;">🚶 离场礼仪</div>
+    <div class="content-block" style="text-align:left;">
+      <div class="highlight-box">答完说：<strong>"考生作答完毕，谢谢各位考官！"</strong><br>离场：轻起身，鞠躬，微笑，轻声关门，不回头张望<br><strong>全程保持从容自信，你就是准教师！</strong></div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ============ DATA ============
+const structQuestions = [
+  { id:1, category:"职业认知", type:"职业认知类", q:"你为什么想成为教师？", a:"各位考官，我选择教师职业，源于以下三点：第一，童年启蒙。我小学班主任用耐心和爱心关注每一位学生成长，让我明白教师不仅是知识传递者，更是学生成长路上的引路人。第二，职业认同。\"立德树人\"不是口号，而是通过日复一日的陪伴，帮助学生树立正确三观。这种\"成就他人\"的价值感，是其他职业无法给予的。第三，优势匹配。我性格耐心细致、善于倾听沟通，具备组织协调能力，能够快速适应教师岗位。考生作答完毕。" },
+  { id:2, category:"职业认知", type:"职业认知类", q:"你认为一名好老师最重要的品质是什么？", a:"我认为一名好老师最重要的品质是\"爱心与责任\"。首先，爱心是教育的底色。只有真心关爱每一个学生，才能因材施教，不放弃任何一个孩子。其次，责任心是教师的底线。认真备好每一节课、批改每一份作业，对学生的成长负责到底。最后，好老师还需具备终身学习的意识，不断更新知识储备和教学方法，跟上时代步伐。考生作答完毕。" },
+  { id:3, category:"教育教学", type:"教育教学类", q:"新课改背景下，高中信息技术课程强调培养学生的\"计算思维\"核心素养。作为教师，你计划如何在日常教学中落实这一目标？", a:"计算思维是运用计算机科学的思想方法，通过问题分解、模式识别、抽象建模和算法设计解决问题的思维方式。在教学中，我从以下三方面落实：第一，以项目式学习为载体，设计真实问题情境。例如，在\"数据管理与分析\"单元设置\"校园图书馆借阅量分析\"项目。第二，结合算法内容强化递归、分治等核心思想，引导学生对比冒泡排序与快速排序的时间复杂度。第三，通过\"错误调试\"培养问题解决能力，故意给出存在逻辑错误的代码，要求学生通过断点调试定位问题。" },
+  { id:4, category:"教育教学", type:"教育教学类", q:"新课标强调\"信息社会责任\"是信息技术学科核心素养的重要组成部分。你会在\"网络信息获取\"一课中如何渗透这一素养？", a:"第一环节：展示对比案例——学生通过正规学术数据库获取论文资料并标注引用 vs 随意转载网络谣言导致同学被误解。第二环节：除讲解权威性、时效性等技术指标外，补充\"信息传播可能带来的社会影响\"讨论，如转发医疗广告前需核实资质。第三环节：设计\"为班级公众号收集校园活动信息\"项目，要求学生提交\"信息来源核查表\"和\"传播风险评估短报告\"，将责任意识转化为可操作的行为规范。" },
+  { id:5, category:"应急应变", type:"应急应变类", q:"课堂上，你发现一名学生在用Photoshop绘制班级海报，而本节课任务是\"用Python编写简易计算器\"。其他学生指责该生\"不按要求操作\"，你会如何处理？", a:"我以\"保护学生积极性、引导规则意识\"为原则，分三步处理：第一步：稳定课堂秩序。先肯定该生创作热情，再回应其他同学提醒。第二步：课后单独沟通。了解其行为动机，若因任务难度问题则调整教学策略；若是时间管理问题，引导明确课堂优先级。第三步：优化教学预设。反思任务是否缺乏吸引力，后续增加\"用Python的turtle库画图形\"等跨学科任务。" },
+  { id:6, category:"应急应变", type:"应急应变类", q:"课堂上有学生故意刁难你，提出你不会的问题，你怎么办？", a:"首先，我会肯定该生的质疑精神：\"这个问题提得很好，说明你在认真思考。\"其次，诚实面对问题，如果确实不知道，坦言：\"这位同学的问题很有深度，老师也需要再学习，课后我们一起探讨。\"再次，将问题拉回课堂主线，确保课堂节奏不被打乱。最后，课后主动查阅资料，将答案补充给学生。" },
+  { id:7, category:"综合分析", type:"综合分析类", q:"你如何看待\"双减\"政策？作为教师，你将如何应对？", a:"我认为\"双减\"政策是国家针对教育领域痛点推出的一项惠民政策，核心是减轻学生过重的作业负担和校外培训负担，回归教育本质。作为教师，我会从三方面落实：①提高课堂教学效率，优化作业设计；②丰富作业形式，增加实践性、探究性任务；③积极参与课后服务，为学生提供个性化支持，真正实现\"减负增效\"。" },
+  { id:8, category:"综合分析", type:"综合分析类", q:"如何看待\"AI进课堂\"？", a:"AI进课堂是大势所趋，利弊并存。利：AI能实现个性化学习推荐，提高教学效率；弊：过度依赖AI可能削弱学生独立思考能力，也存在数据隐私风险。我的看法：技术是工具，育人是目的。教师应主动学习AI工具，将其作为辅助教学手段，同时培养学生的批判性思维，让学生既能善用AI，又能保持独立判断。" },
+  { id:9, category:"教育教学", type:"教育教学类", q:"高一（1）班信息技术课实行项目式学习，学生分组开发\"校园植物识别\"小程序。期中展示时，第三组因数据标注错误导致识别率仅11%，组内互相指责。你会如何处理？", a:"第一步（30秒内稳定情绪）：走到第三组旁边，用平静语气说：\"先停下手头操作，把电脑屏幕合拢45度，眼睛看向老师。\"第二步（2分钟归因重构）：在黑板上画\"任务—数据—模型\"三角，引导全班讨论识别率低的原因，将矛盾转化为工程复盘。第三步（教育契机渗透）：肯定该组勇气，将\"失败\"定位为\"迭代优化的起点\"。新课标强调\"工程思维\"——从失败中迭代才是核心能力。" },
+  { id:10, category:"教育教学", type:"教育教学类", q:"你如何理解新课标中\"数字化胜任力\"这一概念？", a:"数字化胜任力包含三个层次：【基础层】技术操作力：熟练使用办公软件、编程工具，理解数据处理基本逻辑。【应用层】问题解决力：能基于数字工具分析复杂问题。【高阶层】创新与责任意识：在数字环境中创造价值，遵守网络伦理，尊重数据隐私。教学落实：①以项目式学习渗透；②跨学科融合；③差异化评价。" },
+  { id:11, category:"人际沟通", type:"人际沟通类", q:"家长投诉你布置作业过多，怎么办？", a:"首先，我会耐心倾听家长的意见，表示理解他们的关切。其次，认真核实作业量是否确实超出合理范围。如果确实偏多，我会及时调整，保证作业质量而非数量。如果作业量合理，我会与家长沟通作业设计意图，并给出时间管理建议。最后，反思并建立作业量反馈机制，定期了解学生完成作业的时间。" },
+  { id:12, category:"组织管理", type:"组织管理类", q:"如何组织一次网络安全主题班会？", a:"事前：确定主题\"网络安全在我身边\"，设计环节（案例分享、情景模拟、知识竞答），准备PPT和视频素材，安排学生代表发言。事中：按照导入—案例—讨论—总结流程推进，确保每位学生参与，控制时间节奏。事后：整理班会成果，制作网络安全手册分发全班，在班级公众号发布活动报道。" },
+];
+
+const trialQuestions = [
+  { id:1, category:"物联网", q:"物联网的体系结构", a:"感知层（传感器、RFID、二维码）→ 网络层（互联网、通信网络）→ 应用层（智能家居、智慧城市、工业物联网）。教学重点：三层架构的功能与关系；教学难点：感知层到网络层的数据传输过程。" },
+  { id:2, category:"网络技术", q:"分组交换（虚电路交换 / 数据报交换）", a:"虚电路交换：先建立虚拟连接，数据沿同一路径传输，可靠但资源占用。数据报交换：每个分组独立选路，灵活但不保证顺序。教学重点：两种方式的区别；难点：结合实际应用（如TCP vs UDP）理解。" },
+  { id:3, category:"编程算法", q:"应用顺序结构解决问题", a:"顺序结构是最基本的程序结构，语句按顺序依次执行。教学设计：以\"计算圆面积\"为任务，从输入半径→计算面积→输出结果，演示顺序执行逻辑。板书关键代码：r=float(input())→s=3.14*r*r→print(s)。" },
+  { id:4, category:"数据处理", q:"图表的数据可视化", a:"教学重点：柱状图、折线图、饼图的适用场景；使用Python matplotlib或Excel制作图表。导入：展示两组数据（表格 vs 图表），让学生直观感受可视化优势。实践任务：用图表展示班级成绩分布。" },
+  { id:5, category:"网络技术", q:"网络拓扑结构", a:"五种拓扑：总线型、星型、环型、树型、网状型。重点：各拓扑的优缺点对比。导入：用学校机房网络连接实例引出。板书：画五种拓扑示意图，标注优缺点。" },
+  { id:6, category:"物联网", q:"传感器（概念、常见传感器、与感官对应、智能传感器）", a:"概念：将物理量转换为电信号的器件。常见传感器：温度传感器、光敏传感器、加速度传感器等。与感官对应：温度→皮肤、光线→眼睛、声音→耳朵。智能传感器：集成微处理器，具备自校准和数据处理能力。" },
+  { id:7, category:"人工智能", q:"自然语言处理（机器翻译、机器阅读、自然语义）", a:"NLP三大方向：机器翻译（规则→统计→深度学习）、机器阅读理解（提取文本信息）、自然语义分析（理解语言含义）。教学导入：演示在线翻译工具，讨论其工作原理。" },
+  { id:8, category:"编程算法", q:"算法与程序设计：应用顺序结构解决问题", a:"同第3题，强调算法思维：分析问题→设计步骤→编写代码→测试验证。可增加流程图绘制环节。" },
+  { id:9, category:"计算机基础", q:"计算机程序设计语言（机器语言、汇编语言、高级语言）", a:"三代语言对比：机器语言（0和1，直接执行）→ 汇编语言（助记符，需汇编）→ 高级语言（Python/C，需编译或解释）。重点：各代语言特点及发展逻辑。难点：编译与解释的区别。" },
+  { id:10, category:"数据处理", q:"数据的应用", a:"教学重点：数据在决策、预测、优化中的应用。案例：电商推荐系统、智慧交通、精准医疗。小组讨论：列举生活中数据应用的实例。" },
+  { id:11, category:"数据处理", q:"辩证认识大数据", a:"大数据的\"利\"：精准推荐、智慧城市、科学研究加速。大数据的\"弊\"：隐私泄露、数据歧视、信息茧房。教学设计：组织正反方辩论，培养批判性思维。" },
+  { id:12, category:"数据处理", q:"数据、信息、知识、智慧", a:"DIKW金字塔：数据（原始记录）→ 信息（有意义的数据）→ 知识（系统化的信息）→ 智慧（基于知识的判断与决策）。案例：气温25°C(数据)→今天晴天(信息)→夏季高温规律(知识)→调整出行计划(智慧)。" },
+  { id:13, category:"编程算法", q:"Python函数的封装与调用", a:"教学目标：掌握def关键字、参数传递、return语句。导入：展示重复代码问题→引出函数概念。新授：定义示范→调用演示→返回值。实践：基础（封装函数）+ 进阶（元组返回）+ 挑战（内置函数对比）。" },
+  { id:14, category:"编程算法", q:"二叉树的遍历", a:"三种遍历：先序（根左右）、中序（左根右）、后序（左右根）。导入：图书馆电子目录类比二叉树。难点：递归思想在遍历中的具体应用。实践：手动模拟→代码实现→对比验证。" },
+  { id:15, category:"编程算法", q:"for循环的应用", a:"语法：for 变量 in 序列。导入：图书馆统计图书数量，while繁琐引出for。重点：语法格式与遍历。难点：迭代变量与序列元素的对应关系。实践：基础+条件筛选+内置函数对比。" },
+  { id:16, category:"数据处理", q:"数据的价值", a:"数据作为\"新的原材料\"（经加工产生新价值）和\"新的生产资料\"（驱动生产和创新）。教学亮点：视频导入→小组讨论→角色扮演巩固→实践作业延伸。" },
+];
+
+const defendQuestions = [
+  { id:1, category:"教学设计", q:"你设置的教学重难点是什么？为什么这样设置？", a:"我的教学重点是……（具体内容），因为这是学生必须掌握的核心知识点。教学难点是……，因为这对学生来说比较抽象/容易出错。设置依据是高中信息技术课程标准和学生的认知水平。" },
+  { id:2, category:"教学方法", q:"你在试讲中用了哪些教学方法？", a:"我主要采用了情境教学法（创设真实问题情境）、任务驱动法（设计分层任务）和讨论法（小组合作探究），这些方法符合新课标\"以学生为主体\"的教学理念。" },
+  { id:3, category:"教学反思", q:"如果这节课时间不够，你怎么处理？", a:"我会在备课阶段就预估好每个环节的时间。如果时间紧张，我会适当压缩巩固练习环节，将部分内容布置为课后任务，确保核心教学目标达成。" },
+  { id:4, category:"核心素养", q:"信息技术学科的核心素养有哪些？你如何在教学中体现？", a:"信息技术学科核心素养包括：信息意识、计算思维、数字化学习与创新、信息社会责任。我在教学中……（结合试讲内容具体说明）。" },
+  { id:5, category:"专业知识", q:"Python递归与循环的区别？", a:"递归是函数调用自身，代码简洁但空间开销大，适合分治问题（如快速排序、树的遍历）。循环是通过for/while重复执行，效率高但代码可能较复杂。递归需设定终止条件，否则会栈溢出。" },
+  { id:6, category:"应变能力", q:"板书写错了怎么办？", a:"如果及时发现，可以用教学机智化解：\"有没有同学发现老师刚才写错了一点？来，请你帮老师改正。\"这样既纠正了错误，又体现了师生互动。" },
+  { id:7, category:"应变能力", q:"设备出故障怎么处理？", a:"首先保持冷静，尝试快速重启或切换备用方案。如果无法修复，转为板书教学或讨论式教学，不让技术故障影响教学目标的达成。课后及时报修并反思应急预案。" },
+];
+
+// Quiz questions (multiple choice)
+const quizQuestions = [
+  { q:"高中信息技术学科的四大核心素养不包括以下哪项？", opts:["信息意识","计算思维","语言表达","信息社会责任"], ans:2, explain:"四大核心素养为：信息意识、计算思维、数字化学习与创新、信息社会责任。\"语言表达\"不属于信息技术学科核心素养。" },
+  { q:"教师资格面试的总时长约为多少分钟？", opts:["15分钟","20分钟","30分钟","40分钟"], ans:1, explain:"面试总时长约20分钟：结构化5分钟+试讲10分钟+答辩5分钟。此外还有20分钟备课时间。" },
+  { q:"面试备课环节的时间是？", opts:["10分钟","15分钟","20分钟","30分钟"], ans:2, explain:"备课时间为20分钟，建议写完教案后留5分钟熟悉思路。" },
+  { q:"结构化问答中，考官随机抽取几道题？", opts:["1道","2道","3道","4道"], ans:1, explain:"考官从题库随机抽取2道题，5分钟内作答完毕，每题约2分30秒。" },
+  { q:"面试合格分数线是多少分？", opts:["50分","60分","70分","80分"], ans:1, explain:"面试满分为100分，60分即为合格。成绩仅显示\"合格\"或\"不合格\"。" },
+  { q:"试讲环节建议的时间控制为几分钟最佳？", opts:["6分钟","8分钟","10分钟","12分钟"], ans:1, explain:"试讲时间为10分钟，但建议控制在8分钟左右最佳，留有缓冲。" },
+  { q:"以下哪项不是试讲的核心要求？", opts:["师生互动","板书设计","使用多媒体课件","预设错误"], ans:2, explain:"试讲8大核心要求包括：时间控制、师生互动、板书设计、学生主体、启发提问、预设错误、生活实例、模拟演示。\"使用多媒体课件\"不是硬性要求。" },
+  { q:"遇到不会的结构化问题，正确的做法是？", opts:["编造答案","诚实表达不深但给出思考","保持沉默","转移话题"], ans:1, explain:"遇到不会的题应诚实不慌，可以说\"这方面我理解不深，但我的思考是……\"，不要乱编。" },
+  { q:"结构化问答中\"应急应变类\"题目的答题思路是？", opts:["亮明观点→分析利弊→提出对策","冷静优先→安抚情绪→快速处理→事后反思","了解原因→对症下药→持续跟进","事前计划→事中执行→事后总结"], ans:1, explain:"应急应变类答题思路：冷静优先→安抚情绪→快速处理→事后反思→预防机制。核心：保障安全、维持秩序、不升级矛盾。" },
+  { q:"以下哪个属于物联网体系结构中的\"感知层\"？", opts:["路由器","传感器","云服务器","手机APP"], ans:1, explain:"物联网三层架构：感知层（传感器、RFID）→ 网络层（路由器、通信网络）→ 应用层（APP、云服务）。" },
+  { q:"E-R图中，\"实体\"用什么图形表示？", opts:["椭圆","菱形","矩形","三角形"], ans:2, explain:"E-R图中：实体→矩形，属性→椭圆，关系→菱形。" },
+  { q:"SELECT查询语句的基本结构是？", opts:["FROM-SELECT-WHERE","SELECT-FROM-WHERE","WHERE-SELECT-FROM","SELECT-WHERE-FROM"], ans:1, explain:"SQL查询基本结构：SELECT 字段 FROM 表名 WHERE 条件。" },
+  { q:"面试评分中权重最高的两个维度是？", opts:["言语表达和思维品质","职业认知和心理素质","教学设计和教学实施","仪表仪态和职业认知"], ans:2, explain:"教学设计和教学实施各占20%，是权重最高的两个维度。" },
+  { q:"试讲结束时，正确的做法是？", opts:["直接离开","问\"需要现在擦掉板书吗\"","鞠躬后快速离开","收拾教案后离开"], ans:1, explain:"试讲结束后应说\"我的试讲到此结束\"，并询问\"请问我需要擦掉板书吗？\"体现礼貌。" },
+  { q:"新课标中\"计算思维\"的核心要素包括？", opts:["记忆、理解、应用","问题分解、模式识别、抽象建模、算法设计","观察、实验、归纳","阅读、写作、表达"], ans:1, explain:"计算思维核心：问题分解、模式识别、抽象建模、算法设计。" },
+  { q:"IP地址的A类地址网络号占几位？", opts:["8位","16位","24位","32位"], ans:0, explain:"A类地址：8位网络号+24位主机号；B类：16+16；C类：24+8。" },
+  { q:"冒泡排序的时间复杂度是？", opts:["O(n)","O(n²)","O(n log n)","O(log n)"], ans:1, explain:"冒泡排序最坏和平均时间复杂度均为O(n²)。" },
+  { q:"\"数据、信息、知识、智慧\"的层次关系中，\"信息\"是指？", opts:["原始数字记录","有意义的数据","系统化的信息","基于知识的判断"], ans:1, explain:"DIKW模型：数据(原始记录)→信息(有意义的数据)→知识(系统化信息)→智慧(判断决策)。" },
+  { q:"结构化问答的通用答题公式是？", opts:["分—总—分","总—分—总","分—分—总","总—总—分"], ans:1, explain:"万能公式：总（1句表态）→ 分（3点展开）→ 总（1句升华）。" },
+  { q:"进入面试考场时，应该怎么做？", opts:["直接推门进入","轻敲2下，听到\"请进\"再进入","大声敲门后进入","不用敲门直接进入"], ans:1, explain:"轻敲2下，听到\"请进\"后再进入，体现礼貌。" },
+];
+
+// ============ STATE ============
+let reviewed = JSON.parse(localStorage.getItem('reviewed') || '[]');
+let tested = parseInt(localStorage.getItem('tested') || '0');
+let correct = parseInt(localStorage.getItem('correct') || '0');
+let currentDrawCategory = 'struct';
+let currentDrawQ = null;
+let currentQuizRange = 'all';
+let quizState = { questions:[], current:0, score:0, answers:[] };
+
+// ============ INIT ============
+function init() {
+  updateStats();
+  updateCountdown();
+  setInterval(updateCountdown, 60000);
+
+  // Nav
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchPage(btn.dataset.page));
+  });
+
+  // Review tabs
+  document.querySelectorAll('#page-review .tab-item').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('#page-review .tab-item').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('#page-review .tab-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Draw tabs
+  document.querySelectorAll('[data-draw]').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('[data-draw]').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      currentDrawCategory = tab.dataset.draw;
+    });
+  });
+
+  // Quiz range tabs
+  document.querySelectorAll('[data-quiz]').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('[data-quiz]').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      currentQuizRange = tab.dataset.quiz;
+    });
+  });
+
+  // Populate trial designs
+  populateTrialDesigns();
+  populateDefendQA();
+  populateLecture();
+}
+
+function switchPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelector(`.nav-btn[data-page="${page}"]`).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function updateStats() {
+  document.getElementById('stat-reviewed').textContent = reviewed.length;
+  document.getElementById('stat-tested').textContent = tested;
+  document.getElementById('stat-accuracy').textContent = tested > 0 ? Math.round(correct / tested * 100) + '%' : '0%';
+}
+
+function updateCountdown() {
+  const exam = new Date('2026-05-16');
+  const now = new Date();
+  const diff = Math.ceil((exam - now) / (1000 * 60 * 60 * 24));
+  document.getElementById('countdown-days').textContent = diff > 0 ? diff : 0;
+}
+
+// ============ RANDOM DRAW ============
+function drawQuestion() {
+  let pool;
+  switch(currentDrawCategory) {
+    case 'struct': pool = structQuestions; break;
+    case 'trial': pool = trialQuestions; break;
+    case 'defend': pool = defendQuestions; break;
+    default: pool = [...structQuestions, ...trialQuestions, ...defendQuestions];
+  }
+  currentDrawQ = pool[Math.floor(Math.random() * pool.length)];
+  
+  const card = document.getElementById('draw-card');
+  card.classList.add('pulse');
+  setTimeout(() => card.classList.remove('pulse'), 300);
+  
+  document.getElementById('draw-question').textContent = currentDrawQ.q;
+  document.getElementById('draw-category').innerHTML = `<span class="badge badge-blue">${currentDrawQ.category}</span> <span class="badge badge-green">${currentDrawQ.type || '面试题'}</span>`;
+  document.querySelector('.q-label').textContent = '抽到的题目';
+  document.getElementById('draw-answer').classList.remove('show');
+  document.getElementById('draw-answer').textContent = '';
+}
+
+function revealAnswer() {
+  if (!currentDrawQ) { drawQuestion(); }
+  const ansEl = document.getElementById('draw-answer');
+  ansEl.textContent = currentDrawQ.a;
+  ansEl.classList.add('show');
+}
+
+function markReviewed() {
+  if (!currentDrawQ) return;
+  if (!reviewed.includes(currentDrawQ.id + '_' + currentDrawQ.category)) {
+    reviewed.push(currentDrawQ.id + '_' + currentDrawQ.category);
+    localStorage.setItem('reviewed', JSON.stringify(reviewed));
+    updateStats();
+  }
+  drawQuestion();
+}
+
+// ============ QUIZ ============
+function startQuiz() {
+  const count = parseInt(document.getElementById('quiz-count').value);
+  let pool;
+  switch(currentQuizRange) {
+    case 'struct': pool = quizQuestions.filter((_,i) => i < 6 || i >= 14); break;
+    case 'trial': pool = quizQuestions.filter((_,i) => i >= 6 && i < 14); break;
+    case 'defend': pool = quizQuestions.filter((_,i) => i >= 14); break;
+    default: pool = [...quizQuestions];
+  }
+  // Shuffle
+  pool.sort(() => Math.random() - 0.5);
+  quizState = { questions: pool.slice(0, count), current: 0, score: 0, answers: [] };
+  
+  document.getElementById('quiz-setup').style.display = 'none';
+  document.getElementById('quiz-area').style.display = 'block';
+  document.getElementById('quiz-result').style.display = 'none';
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  const q = quizState.questions[quizState.current];
+  const total = quizState.questions.length;
+  const pct = ((quizState.current) / total * 100);
+  const letters = ['A', 'B', 'C', 'D'];
+  
+  let html = `
+    <div class="quiz-card fade-in">
+      <div class="quiz-progress">
+        <span style="font-size:13px;font-weight:600;">${quizState.current + 1}/${total}</span>
+        <div class="quiz-bar"><div class="quiz-bar-fill" style="width:${pct}%"></div></div>
+      </div>
+      <div class="quiz-q">
+        <span class="q-type">第${quizState.current + 1}题</span>
+        ${q.q}
+      </div>
+      <div class="quiz-options">
+        ${q.opts.map((opt, i) => `
+          <div class="quiz-opt" onclick="selectAnswer(${i})" id="opt-${i}">
+            <span class="opt-letter">${letters[i]}</span>
+            <span>${opt}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="quiz-answer" id="quiz-answer">
+        <h4>✅ 答案解析</h4>
+        <p>${q.explain}</p>
+      </div>
+      <div style="text-align:center;margin-top:16px;">
+        <button class="draw-btn draw-btn-primary" onclick="nextQuestion()" id="next-btn" style="display:none;">${quizState.current < total - 1 ? '下一题 →' : '查看结果'}</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('quiz-area').innerHTML = html;
+}
+
+function selectAnswer(idx) {
+  const q = quizState.questions[quizState.current];
+  const correctIdx = q.ans;
+  
+  // Prevent double click
+  if (document.querySelector('.quiz-opt.selected')) return;
+  
+  document.getElementById(`opt-${idx}`).classList.add('selected');
+  
+  setTimeout(() => {
+    document.getElementById(`opt-${correctIdx}`).classList.add('correct');
+    if (idx !== correctIdx) {
+      document.getElementById(`opt-${idx}`).classList.add('wrong');
+      quizState.answers.push({ q: q.q, correct: false, userAns: q.opts[idx], correctAns: q.opts[correctIdx], explain: q.explain });
+    } else {
+      quizState.score++;
+      quizState.answers.push({ q: q.q, correct: true, userAns: q.opts[idx], correctAns: q.opts[correctIdx], explain: q.explain });
+    }
+    tested++;
+    correct += idx === correctIdx ? 1 : 0;
+    localStorage.setItem('tested', tested);
+    localStorage.setItem('correct', correct);
+    updateStats();
+    
+    document.getElementById('quiz-answer').classList.add('show');
+    document.getElementById('next-btn').style.display = 'inline-flex';
+  }, 400);
+}
+
+function nextQuestion() {
+  quizState.current++;
+  if (quizState.current >= quizState.questions.length) {
+    showResult();
+  } else {
+    renderQuizQuestion();
+  }
+}
+
+function showResult() {
+  document.getElementById('quiz-area').style.display = 'none';
+  const resultEl = document.getElementById('quiz-result');
+  resultEl.style.display = 'block';
+  
+  const total = quizState.questions.length;
+  const score = quizState.score;
+  const pct = Math.round(score / total * 100);
+  let cls = pct >= 90 ? 'great' : pct >= 70 ? 'good' : pct >= 60 ? 'warn' : 'fail';
+  let msg = pct >= 90 ? '🎉 太棒了！' : pct >= 70 ? '👍 不错！' : pct >= 60 ? '💪 继续加油！' : '📚 还需努力！';
+  
+  resultEl.innerHTML = `
+    <div class="card fade-in result-panel">
+      <h2>${msg}</h2>
+      <div class="result-score ${cls}">${pct}%</div>
+      <p style="font-size:15px;color:var(--text2);">答对 ${score}/${total} 题</p>
+      <div class="result-detail">
+        ${quizState.answers.map((a, i) => `
+          <div class="result-item ${a.correct ? 'correct-item' : 'wrong-item'}">
+            <span style="font-size:18px;">${a.correct ? '✅' : '❌'}</span>
+            <div>
+              <div style="font-weight:600;margin-bottom:2px;">第${i+1}题：${a.q}</div>
+              ${!a.correct ? `<div style="color:var(--danger);">你的答案：${a.userAns}</div><div style="color:var(--success);">正确答案：${a.correctAns}</div>` : ''}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <div style="margin-top:20px;display:flex;gap:12px;justify-content:center;">
+        <button class="draw-btn draw-btn-primary" onclick="resetQuiz()">🔄 再测一次</button>
+        <button class="draw-btn draw-btn-secondary" onclick="switchPage('review')">📖 回去复习</button>
+      </div>
+    </div>
+  `;
+}
+
+function resetQuiz() {
+  document.getElementById('quiz-setup').style.display = 'block';
+  document.getElementById('quiz-area').style.display = 'none';
+  document.getElementById('quiz-result').style.display = 'none';
+}
+
+// ============ POPULATE ============
+function populateTrialDesigns() {
+  const designs = [
+    { title:"Python函数的封装与调用", target:"掌握def关键字、参数传递、return语句", key:"函数定义的完整语法", diff:"自定义函数与内置函数的协同", process:"情境导入(2min)→新知讲授(3min)→实践探究(4min)→总结作业(1min)" },
+    { title:"二叉树的遍历", target:"理解先序、中序、后序遍历，能用递归思想描述", key:"三种遍历方式定义及结果推导", diff:"递归思想在遍历中的具体应用", process:"情境导入(2min)→新知建构(5min)→实践操作(4min)→总结延伸(1min)" },
+    { title:"for循环的应用", target:"掌握for循环语法，理解\"迭代\"思想", key:"for循环语法格式", diff:"迭代变量与序列元素的对应关系", process:"情境导入(3min)→语法建构(5min)→实践探究(4min)→总结作业(1min)" },
+    { title:"数据的价值", target:"理解数据作为\"原材料\"和\"生产资料\"的双重价值", key:"数据的两种价值形态", diff:"从数据到价值的转化逻辑", process:"视频导入(2min)→小组讨论(4min)→角色扮演(2min)→布置作业(1min)" },
+  ];
+  let html = '';
+  designs.forEach((d, i) => {
+    html += `<div class="card"><div class="card-title">📌 ${d.title}</div>
+      <div class="content-block">
+        <p><strong>教学目标：</strong>${d.target}</p>
+        <p><strong>重点：</strong>${d.key}　<strong>难点：</strong>${d.diff}</p>
+        <div class="highlight-box"><strong>教学过程：</strong>${d.process}</div>
+      </div></div>`;
+  });
+  const el = document.getElementById('trial-detail');
+  if (el) el.innerHTML = html;
+}
+
+function populateDefendQA() {
+  const qas = [
+    { q:"你设置的教学重难点是什么？为什么这样设置？", a:"我的教学重点是……（具体内容），因为这是学生必须掌握的核心知识点。教学难点是……，因为这对学生来说比较抽象/容易出错。设置依据是课程标准和学生的认知水平。" },
+    { q:"你在试讲中用了哪些教学方法？", a:"我主要采用了情境教学法、任务驱动法和讨论法，这些方法符合新课标\"以学生为主体\"的教学理念。" },
+    { q:"如果这节课时间不够，你怎么处理？", a:"我会在备课阶段预估好每个环节的时间。如果时间紧张，适当压缩巩固练习环节，将部分内容布置为课后任务。" },
+    { q:"信息技术学科的核心素养有哪些？", a:"四大核心素养：信息意识、计算思维、数字化学习与创新、信息社会责任。" },
+    { q:"板书写错了怎么办？", a:"用教学机智化解：\"有没有同学发现老师刚才写错了一点？来，请你帮老师改正。\"既纠正错误又体现师生互动。" },
+  ];
+  let html = '';
+  qas.forEach((qa, i) => {
+    html += `<div class="card"><div class="card-title">Q${i+1}：${qa.q}</div><div class="content-block"><p>${qa.a}</p></div></div>`;
+  });
+  const el = document.getElementById('defend-qa');
+  if (el) el.innerHTML = html;
+}
+
+function populateLecture() {
+  const steps = [
+    { label:"一、课堂导入（2分钟）", content:"【师】同学们，在正式上课之前，老师想先请大家看一段简短的视频。请大家仔细看，视频结束后，老师有几个小问题要考考大家。准备好了吗？好，我们开始。\n\n【师】好，视频播放完了。哪位同学愿意分享一下，视频里主要讲了什么内容呢？\n\n【师】我看到靠窗这位男生手举得特别快，请你来说说看！\n\n【师】嗯，他说得非常准确！视频里介绍的，正是我们信息技术领域中一个非常核心的话题——《数据的价值》。这位同学不仅听得认真，概括能力也很强！来，大家掌声鼓励一下！\n\n【师】那么今天，我们就一起深入探讨一下，数据到底蕴含着怎样巨大的能量。（转身板书课题：§2.1 数据的价值）" },
+    { label:"二、新课讲授（6分钟）", content:"【环节一：数据作为新的原材料】\n\n【师】在上节课，我们学习了大数据的基本概念。现在老师想请大家回顾一下，同桌两人为一组，讨论一个问题：为什么我们说数据是一种\"新的原材料\"？给大家3分钟时间，现在开始讨论。\n\n【师】好，时间到！哪个小组先来分享？\n\n【师】她说，数据就像石油和金矿一样宝贵，原始数据经过加工后，能生成全新的产品或服务。比如大数据推动了人工智能的发展。总结得非常全面！\n\n（板书：一、新的原材料：数据 → 加工 → 新价值）\n\n【环节二：数据作为新的生产资料】\n\n【师】我们知道了数据是\"原材料\"，那它又如何成为一种\"新的生产资料\"呢？请前后四人为一小组，结合课本思考：数据作为\"生产资料\"是如何发挥作用的？\n\n【师】她举了两个非常贴切的例子！第一个是电子商务，商家从海量浏览、购买记录中分析喜好，精准推荐商品；第二个是天气预报，长期积累的气象数据是农业、航空等行业做出重要决策的\"基础资源\"。\n\n（板书：二、新的生产资料：例1：电商推荐（工具）；例2：气象预测（资源））" },
+    { label:"三、巩固练习（1.5分钟）", content:"【师】经过刚才的学习和讨论，相信大家对数据的价值都有了更深的理解。现在我们来玩一个\"角色扮演\"小游戏。假如你是一位企业的数据战略顾问，你会如何向老板阐述数据的价值？\n\n（学生进行角色扮演）\n\n【师】非常精彩！\"顾问\"逻辑清晰，\"老板\"的提问也很有水平！让我们再次把掌声送给他们！\n\n【师】是的，今天我们认识到，数据不仅是可以挖掘的\"原材料\"，更是能够驱动生产和创新的\"生产资料\"。" },
+    { label:"四、布置作业（30秒）", content:"【师】今天的课接近尾声，老师给大家布置一个实践性的作业：请同学们留心观察你本周的数字生活，比如刷到的短视频、收到的商品推荐等，尝试从\"数据的价值\"这个角度，写一份简短的观察报告，分析一下数据在其中扮演了什么角色。我们下节课一起来分享大家的发现。好，同学们，下课！\n\n【师】我的试讲到此结束，感谢各位评委老师的聆听。请问我需要擦掉板书吗？" },
+  ];
+  
+  let html = '';
+  steps.forEach((s, i) => {
+    html += `<div class="card"><div class="card-title"><span class="icon" style="background:${['#EEF2FF','#ECFDF5','#FEF3C7','#F3E8FF'][i]};">${i+1}</span>${s.label}</div>
+      <div class="content-block" style="white-space:pre-line;">${s.content}</div></div>`;
+  });
+  document.getElementById('lecture-content').innerHTML = html;
+
+  // Designs in lecture page
+  const designs = [
+    { title:"Python函数的封装与调用", content:"情境导入(2min)：展示重复统计代码问题→引出函数概念\n新知讲授(3min)：def定义示范→函数调用演示→return返回值\n实践探究(4min)：基础任务(封装函数)+进阶任务(元组返回)+挑战任务\n总结作业(1min)：归纳\"函数=积木\"概念" },
+    { title:"二叉树的遍历", content:"情境导入(2min)：图书馆电子目录类比二叉树\n新知建构(5min)：三种遍历定义→递归思想讲解→手工模拟\n实践操作(4min)：代码实现先序→分组完成中序/后序→对比验证\n总结延伸(1min)：三种遍历各有应用场景" },
+  ];
+  let dhtml = '';
+  designs.forEach(d => {
+    dhtml += `<div class="card"><div class="card-title">📌 ${d.title}</div><div class="content-block" style="white-space:pre-line;">${d.content}</div></div>`;
+  });
+  document.getElementById('lecture-designs').innerHTML = dhtml;
+}
+
+// ============ START ============
+init();
+</script>
+</body>
+</html>
